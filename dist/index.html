@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Protótipo de consulta de resoluções e convênios da Secretaria da Segurança Pública de São Paulo.">
+  <title>Resoluções e convênios | Protótipo SSP</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header>
+    <div class="masthead">
+      <div class="shell masthead-inner">
+        <a class="brand" href="https://www.ssp.sp.gov.br/" aria-label="Portal da Secretaria da Segurança Pública de São Paulo">
+          <span class="brand-mark" aria-hidden="true">SP</span>
+          <span><strong>Secretaria da Segurança Pública</strong><small>Governo do Estado de São Paulo</small></span>
+        </a>
+        <span class="prototype-label">Protótipo · Dados fictícios</span>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <nav class="shell main-nav" aria-label="Menu principal">
+        <a href="https://www.ssp.sp.gov.br/">Portal SSP</a>
+        <details class="service-menu">
+          <summary>Serviços</summary>
+          <div class="menu-panel"><a href="#conteudo" aria-current="page">Resoluções</a></div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="conteudo" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Caminho da página">
+      <ol><li><a href="https://www.ssp.sp.gov.br/">SSP</a></li><li>Serviços</li><li aria-current="page">Resoluções</li></ol>
+    </nav>
+
+    <section class="consultation" aria-labelledby="titulo">
+      <h1 id="titulo">Resoluções e convênios firmados</h1>
+      <div class="consultation-body">
+        <p class="intro">Consulte resoluções publicadas e convênios firmados pela Secretaria da Segurança Pública.</p>
+        <div class="tabs" role="tablist" aria-label="Tipo de documento">
+          <button type="button" id="tab-resolucoes" role="tab" aria-selected="true" aria-controls="painel-resolucoes">Resoluções</button>
+          <button type="button" id="tab-convenios" role="tab" aria-selected="false" aria-controls="painel-convenios" tabindex="-1">Convênios firmados</button>
+        </div>
+        <section id="painel-resolucoes" class="tab-panel" role="tabpanel" aria-labelledby="tab-resolucoes"></section>
+        <section id="painel-convenios" class="tab-panel" role="tabpanel" aria-labelledby="tab-convenios" hidden></section>
+        <noscript>Ative o JavaScript para usar os filtros e acessar os PDFs de exemplo.</noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div><strong>Secretaria da Segurança Pública</strong><span>Governo do Estado de São Paulo</span></div>
+      <a href="https://www.ssp.sp.gov.br/transparencia/convenios-repasses-transferencias">Convênios, repasses e transferências</a>
+    </div>
+  </footer>
+
+  <template id="consulta-modelo">
+    <form class="filters" autocomplete="off">
+      <h2>Filtros de consulta</h2>
+      <div class="filter-fields">
+        <label class="query-field">Buscar por
+          <input type="search" name="termo">
+        </label>
+        <label class="agreement-field">Filtrar período pela data de
+          <select name="data">
+            <option value="publicacao">Publicação</option>
+            <option value="assinatura">Assinatura</option>
+            <option value="inicio">Início da vigência</option>
+            <option value="encerramento">Encerramento da vigência</option>
+          </select>
+        </label>
+        <label><span class="year-label">Ano de publicação</span>
+          <select name="ano"><option value="">Todos os anos</option></select>
+        </label>
+        <label><span class="month-label">Mês de publicação</span>
+          <select name="mes"><option value="">Todos os meses</option></select>
+        </label>
+        <label class="agreement-field">Tipo de ajuste
+          <select name="tipo">
+            <option value="">Todos os tipos</option>
+            <option>Federal</option><option>Estadual</option><option>Municipal</option>
+          </select>
+        </label>
+        <label class="agreement-field">Município
+          <select name="municipio"><option value="">Todos os municípios</option></select>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="primary">Buscar</button>
+        <button type="reset" class="secondary">Limpar filtros</button>
+      </div>
+    </form>
+    <div class="results-heading">
+      <h2>Resultados da consulta</h2>
+      <p class="result-count" role="status" aria-atomic="true"></p>
+    </div>
+    <div class="results"></div>
+  </template>
+</body>
+</html>
