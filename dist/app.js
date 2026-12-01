@@ -111,7 +111,10 @@ function montarConsulta(painel, registros, convenio) {
   painel.append(document.querySelector("#consulta-modelo").content.cloneNode(true));
   const form = painel.querySelector("form");
   const campos = form.elements;
-  campos.termo.placeholder = convenio ? "Ex.: número, objeto ou município" : "Ex.: número, assunto ou palavra-chave";
+  campos.termo.placeholder = convenio ? "Buscar convênios..." : "Buscar resoluções...";
+  campos.termo.setAttribute("aria-label", convenio
+    ? "Buscar convênios por número, objeto ou município"
+    : "Buscar resoluções por número, assunto ou palavra-chave");
 
   if (convenio) {
     form.classList.add("agreement-filters");
@@ -147,7 +150,11 @@ function montarConsulta(painel, registros, convenio) {
       ? "1 resultado" : `${encontrados.length} resultados`;
   }
 
-  if (convenio) campos.data.addEventListener("change", atualizarAnos);
+  form.addEventListener("change", evento => {
+    if (evento.target.tagName !== "SELECT") return;
+    if (evento.target === campos.data) atualizarAnos();
+    buscar();
+  });
   form.addEventListener("submit", evento => {
     evento.preventDefault();
     buscar();
@@ -187,10 +194,41 @@ abas.forEach((aba, indice) => {
   });
 });
 
-const menuServicos = document.querySelector(".service-menu");
-menuServicos.querySelector("a").addEventListener("click", () => { menuServicos.open = false; });
-menuServicos.addEventListener("keydown", evento => {
-  if (evento.key !== "Escape" || !menuServicos.open) return;
-  menuServicos.open = false;
-  menuServicos.querySelector("summary").focus();
+const menus = [...document.querySelectorAll(".portal-nav details")];
+for (const menu of menus) {
+  const links = document.querySelectorAll(`[data-footer-group="${menu.dataset.menu}"] li`);
+  const lista = menu.querySelector("ul");
+  for (const link of links) {
+    if (!link.querySelector("[aria-current]")) lista.append(link.cloneNode(true));
+  }
+  lista.addEventListener("click", evento => {
+    if (evento.target.closest("a")) menu.open = false;
+  });
+  menu.addEventListener("keydown", evento => {
+    if (evento.key !== "Escape" || !menu.open) return;
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+}
+document.addEventListener("click", evento => {
+  for (const menu of menus) {
+    if (menu.open && !menu.contains(evento.target)) menu.open = false;
+  }
+});
+
+const controlesFonte = [...document.querySelectorAll("[data-font-change]")];
+let tamanhoFonte = 100;
+for (const controle of controlesFonte) {
+  controle.addEventListener("click", () => {
+    tamanhoFonte += 6.25 * Number(controle.dataset.fontChange);
+    document.documentElement.style.fontSize = `${tamanhoFonte}%`;
+    controlesFonte[0].disabled = tamanhoFonte === 131.25;
+    controlesFonte[1].disabled = tamanhoFonte === 87.5;
+  });
+}
+
+const contraste = document.querySelector("#contraste");
+contraste.addEventListener("click", () => {
+  const ativo = document.documentElement.classList.toggle("high-contrast");
+  contraste.setAttribute("aria-pressed", String(ativo));
 });
