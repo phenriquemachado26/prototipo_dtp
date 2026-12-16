@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Protótipo de consulta de resoluções e convênios da Secretaria da Segurança Pública de São Paulo.">
+  <title>Resoluções e convênios | Protótipo SSP</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="portal.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="portal-header">
+    <div class="gov-bar">
+      <a class="gov-brand" href="https://www.ssp.sp.gov.br/">
+        <img src="assets/logo-ssp.png" alt="Secretaria da Segurança Pública · São Paulo, Governo do Estado">
+      </a>
+      <div class="gov-tools">
+        <nav class="gov-socials" aria-label="Redes sociais do Governo de São Paulo">
+          <a href="https://www.flickr.com/governosp/" aria-label="Flickr"><img src="assets/gov-flickr.png" alt=""></a>
+          <a href="https://www.tiktok.com/@governosp" aria-label="TikTok"><img src="assets/gov-tiktok.png" alt=""></a>
+          <a href="https://www.youtube.com/governosp/" aria-label="YouTube"><img src="assets/gov-youtube.png" alt=""></a>
+          <a href="https://x.com/governosp/" aria-label="X"><img src="assets/gov-x.png" alt=""></a>
+          <a href="https://www.instagram.com/governosp/" aria-label="Instagram"><img src="assets/gov-instagram.png" alt=""></a>
+          <a href="https://www.facebook.com/governosp/" aria-label="Facebook"><img src="assets/gov-facebook.png" alt=""></a>
+          <span>/governosp</span>
+        </nav>
+        <div class="gov-access" role="group" aria-label="Acessibilidade">
+          <button type="button" data-font-change="1" aria-label="Aumentar fonte"><img src="assets/gov-aumentar.png" alt=""></button>
+          <button type="button" data-font-change="-1" aria-label="Diminuir fonte"><img src="assets/gov-diminuir.png" alt=""></button>
+          <button type="button" id="contraste" aria-label="Alto contraste" aria-pressed="false"><img src="assets/gov-contraste.png" alt=""></button>
+        </div>
+      </div>
+    </div>
+    <nav class="portal-nav" aria-label="Menu principal">
+      <details name="menu-ssp" data-menu="0">
+        <summary>Institucional</summary>
+        <ul class="portal-menu">
+        </ul>
+      </details>
+      <details name="menu-ssp" data-menu="1">
+        <summary>Transparência</summary>
+        <ul class="portal-menu">
+          <li><a href="#conteudo" aria-current="page">Resoluções/ Convênios SSP firmados</a></li>
+        </ul>
+      </details>
+      <a href="https://www.ssp.sp.gov.br/noticias">Notícias</a>
+      <details name="menu-ssp" data-menu="3">
+        <summary>Canais de Comunicação</summary>
+        <ul class="portal-menu">
+        </ul>
+      </details>
+      <details name="menu-ssp" data-menu="4">
+        <summary>Serviços</summary>
+        <ul class="portal-menu">
+        </ul>
+      </details>
+    </nav>
+  </header>
+
+  <main class="shell" id="conteudo" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Caminho da página">
+      <ol><li><a href="https://www.ssp.sp.gov.br/">SSP</a></li><li>Transparência</li><li aria-current="page">Resoluções/ Convênios SSP firmados</li></ol>
+    </nav>
+
+    <section class="consultation" aria-labelledby="titulo">
+      <h1 id="titulo">Resoluções e convênios firmados</h1>
+      <div class="consultation-body">
+        <p class="intro">Consulte resoluções publicadas e convênios firmados pela Secretaria da Segurança Pública.</p>
+        <div class="tabs" role="tablist" aria-label="Tipo de documento">
+          <button type="button" id="tab-resolucoes" role="tab" aria-selected="true" aria-controls="painel-resolucoes">Resoluções</button>
+          <button type="button" id="tab-convenios" role="tab" aria-selected="false" aria-controls="painel-convenios" tabindex="-1">Convênios firmados</button>
+        </div>
+        <section id="painel-resolucoes" class="tab-panel" role="tabpanel" aria-labelledby="tab-resolucoes"></section>
+        <section id="painel-convenios" class="tab-panel" role="tabpanel" aria-labelledby="tab-convenios" hidden></section>
+        <noscript>Ative o JavaScript para usar os filtros e acessar os PDFs de exemplo.</noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <nav class="org-links" aria-label="Órgãos vinculados">
+      <a href="https://www.policiacientifica.sp.gov.br/"><img src="assets/cientifica.png" alt="" width="66" height="66"><span>Polícia Científica</span></a>
+      <a href="https://www.policiacivil.sp.gov.br/portal/faces/pages_home"><img src="assets/civil.png" alt="" width="66" height="66"><span>Polícia Civil</span></a>
+      <a href="https://www.policiamilitar.sp.gov.br/"><img src="assets/militar.png" alt="" width="66" height="66"><span>Polícia Militar</span></a>
+      <a href="https://www.corpodebombeiros.sp.gov.br/"><img src="assets/bombeiros.png" alt="" width="66" height="66"><span>Corpo de Bombeiros</span></a>
+      <a href="https://www.ssp.sp.gov.br/conseg/"><img src="assets/conseg.png" alt="" width="66" height="66"><span>CONSEG</span></a>
+      <a href="https://www.ssp.sp.gov.br/ouvidoria/"><img src="assets/ouvidoria.png" alt="" width="66" height="66"><span>Ouvidoria das Polícias</span></a>
+    </nav>
+    <div class="footer-site">
+      <h2>Secretaria da Segurança Pública</h2>
+      <nav class="footer-columns" aria-label="Mapa do portal">
+        <section>
+          <h3>Institucional</h3>
+          <ul data-footer-group="0">
+              <li><a href="https://www.ssp.sp.gov.br/agenda-secretario/semanal">Agenda do Secretário</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/institucional/apoio-municipios">Apoio aos Municípios</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos">Carta de Serviços</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/conseg/">CONSEG</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/institucional/funcoes-e-competencias">Funções e Competências</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/institucional/horario-de-atendimento">Horário de Atendimento, Endereço e Telefone</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/institucional/legislacao">Legislação</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/assets/download/organograma2025.pdf">Organograma</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/institucional/moradia-segura">Programa Moradia Segura</a></li>
+              <li><a href="https://www.muralhapaulista.sp.gov.br/">Programa Muralha Paulista</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/institucional/sp-mobile">Programa SP Mobile</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/institucional/programa-sp-mulher">Programa SP Mulher</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/institucional/relacao-de-autoridades">Relação de Autoridades</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Transparência</h3>
+          <ul data-footer-group="1">
+              <li><a href="https://www.ssp.sp.gov.br/transparencia/atuacao-internacional">Atuação Internacional</a></li>
+              <li><a href="https://www.muralhapaulista.sp.gov.br/transparencia/cameras-corporais">Câmeras Corporais</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/transparencia/contratos-e-compras-publicas">Contratos e Compras Públicas</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/transparencia/convenios-repasses-transferencias">Convênios, Repasses e Transferências</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/transparencia/dados-abertos">Dados Abertos</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/DoacoesSSP/">Doações ao Poder Público</a></li>
+              <li><a href="https://www.transparencia.sp.gov.br/Home/EmendasParlamentares">Emendas Parlamentares</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/transparencia/fundo-nacional-seguranca-publica">Fundo Nacional de Segurança Pública</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/transparencia/informacoes-classificadas-desclassificadas">Informações Classificadas e Desclassificadas</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/leiloessp/">Leilões</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/licitacoes/">Licitações</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/estatistica">Números sem Mistério</a></li>
+              <li><a href="https://www.transparencia.sp.gov.br/Home/ObrasPublicas">Obras Públicas</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/transparencia/dados-operacao-verao">Operação Verão 24/25</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/transparencia/participacao-social">Participação Social</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/assets/download/SSP_Programa%20de%20Integridade.pdf">Programa de Integridade</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/transparencia/programas-e-acoes">Programas e Ações</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/transparencia/receitas-e-despesas">Receitas e Despesas</a></li>
+              <li><a href="#conteudo" aria-current="page">Resoluções/ Convênios SSP firmados</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/transparencia/servidores-publicos">Servidores Públicos</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Notícias</h3>
+          <ul data-footer-group="2">
+              <li><a href="https://www.ssp.sp.gov.br/noticias">Visualizar Notícias</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Canais de Comunicação</h3>
+          <ul data-footer-group="3">
+              <li><a href="https://www.ssp.sp.gov.br/ouvidoria/">Ouvidoria das Polícias</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/canais-de-comunicacao/perguntas-frequentes">Perguntas Frequentes</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/canais-de-comunicacao/privacidade-e-protecao-dados">Privacidade e Proteção de Dados - LGPD</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/canais-de-comunicacao/saladeimprensa">Sala de Imprensa</a></li>
+              <li><a href="https://fala.sp.gov.br/">SIC</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Serviços</h3>
+          <ul data-footer-group="4">
+              <li><a href="https://www.ssp.sp.gov.br/servicos/via-de-laudos">2ª Via de Laudos</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/aplicativo-190">Aplicativo 190 SP</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/atestado-de-antecedentes-criminais">Atestado de Antecedentes Criminais</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/coleta-dna">Coleta de DNA de familiares de pessoas desaparecidas</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/consultar-celulares">Consulta de IMEI (celulares)</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/coordenacao-sistema-estadual-atendimento-emergencias">Coordenação do Sistema Estadual de Atendimento às Emergências</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/delegacia-eletronica">Delegacia Eletrônica</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/disque-denuncia">Disque Denúncia</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/e-sms">E-SMS</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/educacao-publica">Educação Pública</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/emissao-cin">Emissão de Carteira de Identidade Nacional - CIN</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/emendas-parlamentares-municipios">Execução de Emendas Parlamentares pelos Municípios</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/prevencao-afogamentos-banhistas">Prevenção de Afogamentos e Proteção a Banhistas</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/programa-estadual-recompensa">Programa Estadual de Recompensa</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/programa-vizinhanca-solidaria">Programa Vizinhança Solidária</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/pronta-resposta-emergencia">Pronta Resposta às Emergências</a></li>
+              <li><a href="https://www.ssp.sp.gov.br/servicos/seguranca-contra-incendios">Segurança contra incêndios nas Edificações e Áreas de Risco</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Redes sociais</h3>
+          <div class="ssp-socials" aria-label="Redes sociais da SSP">
+            <a href="https://www.facebook.com/segurancapublicasp/" aria-label="Facebook"><img src="assets/ssp-facebook.png" alt=""></a>
+            <a href="https://x.com/SegurancaSP/" aria-label="X"><img src="assets/ssp-x.png" alt=""></a>
+            <a href="https://www.instagram.com/seguranca_ssp/" aria-label="Instagram"><img src="assets/ssp-instagram.png" alt=""></a>
+          </div>
+        </section>
+      </nav>
+      <div class="footer-contact">
+        <strong>SECRETARIA DA SEGURANÇA PÚBLICA</strong>
+        <p>Rua Libero Badaró, 39 – Centro, SP. CEP: 01009-000 - (11) 3291-6500</p>
+        <p>Horário de atendimento: de segunda a sexta, das 9h00 às 17h00 (Térreo - Setor de Protocolo)</p>
+      </div>
+    </div>
+    <div class="gov-footer">
+      <a href="https://www.saopaulo.sp.gov.br/"><img src="assets/logo-sp.png" width="196" height="36" alt="São Paulo, Governo do Estado"></a>
+      <nav aria-label="Canais do Governo de São Paulo">
+        <a href="https://www.ssp.sp.gov.br/ouvidoria/">Ouvidoria</a>
+        <a href="https://www.transparencia.sp.gov.br/">Transparência</a>
+        <a href="https://fala.sp.gov.br/">SIC</a>
+      </nav>
+    </div>
+  </footer>
+  <script async src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+  <template id="consulta-modelo">
+    <form autocomplete="off">
+      <div class="search-bar">
+        <input type="search" name="termo" aria-label="Buscar documentos">
+        <button type="submit" aria-label="Buscar"><span class="search-icon" aria-hidden="true"></span></button>
+      </div>
+      <p class="search-hint"></p>
+      <div class="filters">
+        <h2>Filtros de consulta</h2>
+        <div class="filter-fields">
+        <label class="agreement-field">Filtrar período pela data de
+          <input type="text" name="data" value="Publicação" list="lista-data" autocomplete="off">
+          <datalist>
+            <option value="Publicação"></option>
+            <option value="Assinatura"></option>
+            <option value="Início da vigência"></option>
+            <option value="Encerramento da vigência"></option>
+          </datalist>
+        </label>
+        <label><span class="year-label">Ano de publicação</span>
+          <input type="text" name="ano" list="lista-ano" autocomplete="off" placeholder="Todos os anos">
+          <datalist></datalist>
+        </label>
+        <label><span class="month-label">Mês de publicação</span>
+          <input type="text" name="mes" list="lista-mes" autocomplete="off" placeholder="Todos os meses">
+          <datalist></datalist>
+        </label>
+        <label class="agreement-field">Tipo de ajuste
+          <input type="text" name="tipo" list="lista-tipo" autocomplete="off" placeholder="Todos os tipos">
+          <datalist>
+            <option value="ACORDO DE COOPERAÇÃO"></option>
+            <option value="ACORDO DE COOPERAÇÃO TÉCNICA - CESSÃO DE ESTAGIÁRIOS"></option>
+            <option value="ACORDO DE COOPERAÇÃO TÉCNICA - CESSÃO DE FUNCIONÁRIOS"></option>
+            <option value="ACORDO DE COOPERAÇÃO TÉCNICA - GERAL"></option>
+            <option value="ATIVIDADE DELEGADA - PC"></option>
+            <option value="ATIVIDADE DELEGADA PM"></option>
+            <option value="ATIVIDADE DELEGADA PM - AMBIENTAL"></option>
+            <option value="ATIVIDADE DELEGADA PM - SAMU"></option>
+            <option value="BASE COMUNITÁRIA DE SEGURANÇA"></option>
+            <option value="BASE COMUNITÁRIA DE SEGURANÇA DISTRITAL"></option>
+            <option value="CONSTRUÇÃO - REFORMA - AMPLIAÇÃO"></option>
+            <option value="CONVÊNIO GERAL"></option>
+            <option value="CURSO DE ATUALIZAÇÃO DE GCM - ACADEPOL"></option>
+            <option value="DEJEC"></option>
+            <option value="DEJEM"></option>
+            <option value="EMENDA PARLAMENTAR - LOA"></option>
+            <option value="ESTÁGIO OBRIGATÓRIO"></option>
+            <option value="FORNECIMENTO DE COMBUSTÍVEL"></option>
+            <option value="INSTALAÇÃO E MANUTENÇÃO DE UNIDADE POLICIAL"></option>
+            <option value="MANUTENÇÃO DE VIATURAS"></option>
+            <option value="MURALHA PAULISTA"></option>
+            <option value="PÁTIO UNIFICADO"></option>
+            <option value="POSTO DO IIRGD"></option>
+            <option value="PROTOCOLO DE INTENÇÕES"></option>
+            <option value="REFORÇO POLICIAL"></option>
+            <option value="SERVIÇOS DE BOMBEIROS"></option>
+            <option value="TERMO DE COOPERAÇÃO"></option>
+            <option value="TERMO DE DOAÇÃO DE ARMAS"></option>
+            <option value="TRANSFERÊNCIA VOLUNTÁRIA"></option>
+            <option value="TRÂNSITO - COM ESTRUTURA"></option>
+            <option value="TRÂNSITO - SEM ESTRUTURA"></option>
+          </datalist>
+        </label>
+        <label class="agreement-field">Município
+          <input type="text" name="municipio" list="lista-municipio" autocomplete="off" placeholder="Todos os municípios">
+          <datalist></datalist>
+        </label>
+        </div>
+        <div class="form-actions">
+          <button type="reset" class="secondary">Limpar filtros</button>
+          <label class="page-size-field">Itens por página
+            <select name="tamanho">
+              <option value="10">10</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </form>
+    <div class="results-heading">
+      <h2>Resultados da consulta</h2>
+      <p class="result-count" role="status" aria-atomic="true"></p>
+    </div>
+    <div class="results"></div>
+    <nav class="pagination" aria-label="Paginação dos resultados">
+      <button type="button" class="pagina-primeira" aria-label="Primeira página">&laquo;&laquo;</button>
+      <button type="button" class="pagina-anterior" aria-label="Página anterior">&laquo;</button>
+      <span class="pagination-status"></span>
+      <button type="button" class="pagina-proxima" aria-label="Próxima página">&raquo;</button>
+      <button type="button" class="pagina-ultima" aria-label="Última página">&raquo;&raquo;</button>
+    </nav>
+  </template>
+
+  <dialog id="pdf-dialog" class="pdf-dialog" aria-labelledby="pdf-dialog-titulo">
+    <h2 id="pdf-dialog-titulo"></h2>
+    <p class="pdf-dialog-contagem"></p>
+    <ul class="pdf-dialog-list"></ul>
+    <button type="button" class="secondary pdf-dialog-fechar">Fechar</button>
+  </dialog>
+</body>
+</html>
