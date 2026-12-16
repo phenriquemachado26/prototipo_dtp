@@ -29,8 +29,6 @@ button, select, summary { cursor: pointer; }
 .skip-link { position: absolute; z-index: 2; top: .5rem; left: .5rem; translate: 0 -200%; padding: .5rem 1rem; background: white; }
 .skip-link:focus { translate: 0; }
 
-.prototype-label { display: block; margin-top: .25rem; font-size: .875rem; font-weight: 600; }
-
 main { flex: 1; padding-top: 1.25rem; padding-bottom: 3rem; }
 .breadcrumbs { margin-bottom: 1.15rem; font-size: .875rem; }
 .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: .65rem; margin: 0; padding: 0; list-style: none; }
@@ -80,17 +78,20 @@ form { margin: 0; }
 .search-bar button:hover { background: #e8ecf2; }
 .search-icon { position: relative; width: .8rem; height: .8rem; border: .15rem solid currentColor; border-radius: 50%; translate: -.1rem -.1rem; }
 .search-icon::after { position: absolute; top: .49rem; left: .44rem; width: .5rem; height: .15rem; border-radius: .1rem; background: currentColor; transform: rotate(45deg); transform-origin: left; content: ""; }
+.search-hint { margin: -.55rem 0 1rem; color: var(--muted); font-size: .8125rem; }
 .filters { padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: .3rem; }
 h2 { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
 .filter-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .8rem; row-gap: .75rem; margin-block: .75rem; align-items: end; }
 .agreement-filters .filter-fields { grid-template-columns: minmax(14.25rem, 1.35fr) repeat(4, minmax(0, 1fr)); }
 .filter-fields label { min-width: 0; font-size: .875rem; font-weight: 650; }
-.filter-fields select { display: block; width: 100%; min-height: 2.65rem; margin-top: .28rem; padding: .45rem .65rem; border: 1px solid #aab5c3; border-radius: .25rem; color: var(--ink); background-color: #fff; font-weight: 400; font-size: 1rem; }
-.filter-fields select { appearance: none; padding-right: 2rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2318263a' stroke-width='1.6'/%3E%3C/svg%3E") right .65rem center / 1rem no-repeat; }
-.form-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
-.form-actions button, .pdf-link { min-height: 2.55rem; border: 1px solid var(--blue); border-radius: .25rem; padding: .45rem .85rem; font-weight: 650; }
+.filter-fields input { display: block; width: 100%; min-height: 2.65rem; margin-top: .28rem; padding: .45rem .65rem; border: 1px solid #aab5c3; border-radius: .25rem; color: var(--ink); background-color: #fff; font-weight: 400; font-size: 1rem; }
+.filter-fields input::placeholder { color: #70798a; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.form-actions button, .pdf-link { min-height: 2.55rem; border: 1px solid var(--blue); border-radius: 999px; padding: .45rem 1.1rem; font-weight: 650; }
 .secondary, .pdf-link { background: #fff; color: var(--blue); }
 .secondary:hover, .pdf-link:hover { background: #eaf1f9; }
+.page-size-field { display: inline-flex; align-items: center; gap: .45rem; font-size: .875rem; font-weight: 650; }
+.page-size-field select { min-height: 2.3rem; padding: .3rem 1.6rem .3rem .75rem; border: 1px solid #aab5c3; border-radius: 999px; }
 
 .results-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; margin: 1.3rem 0 .6rem; }
 .result-count { margin: 0; font-size: .875rem; color: var(--muted); }
@@ -100,7 +101,11 @@ h2 { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
 .record:nth-child(even) { background: #f8fafc; }
 .record h3 { margin: 0; color: var(--blue); font-size: 1.0625rem; line-height: 1.35; }
 .record p { margin: .35rem 0 0; }
-.record .description { color: var(--muted); font-size: .9375rem; }
+.record .description-wrap { grid-column: 1 / -1; }
+.record .description { color: var(--muted); font-size: .9375rem; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.record .description.expanded { -webkit-line-clamp: unset; overflow: visible; }
+.toggle-description { display: block; margin: .3rem 0 0 auto; width: fit-content; padding: 0; border: 0; background: none; color: var(--blue); font-weight: 650; font-size: .875rem; text-decoration: underline; }
+.toggle-description:hover { color: var(--ink); }
 .record-details { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem 1rem; margin: .2rem 0 0; padding: .7rem 0 0; border-top: 1px solid var(--line); font-size: .9375rem; }
 .record-details dt { color: var(--muted); font-size: .875rem; }
 .record-details dd { margin: 0; font-weight: 650; }
@@ -108,6 +113,21 @@ h2 { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
 .record .published { color: var(--muted); font-size: .875rem; }
 .pdf-link { display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; font-size: .875rem; }
 .empty { padding: 1.15rem 1rem; margin: 0; color: var(--muted); }
+
+.pagination { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .85rem 1rem; border-top: 1px solid var(--line); }
+.pagination button { min-width: 2.5rem; min-height: 2.3rem; border: 1px solid var(--blue); border-radius: 999px; background: #fff; color: var(--blue); font-weight: 650; }
+.pagination button:hover:not(:disabled) { background: #eaf1f9; }
+.pagination button:disabled { opacity: .45; cursor: not-allowed; }
+.pagination-status { font-size: .875rem; color: var(--muted); white-space: nowrap; }
+
+dialog.pdf-dialog { width: calc(100% - 2rem); max-width: 26rem; border: 1px solid var(--line); border-radius: .4rem; padding: 1.25rem 1.5rem; }
+dialog.pdf-dialog::backdrop { background: #18263a66; }
+dialog.pdf-dialog h2 { margin: 0 0 .35rem; font-size: 1.0625rem; }
+.pdf-dialog-contagem { margin: 0 0 .9rem; color: var(--muted); font-size: .875rem; }
+.pdf-dialog-list { display: grid; gap: .5rem; margin: 0 0 1.1rem; padding: 0; list-style: none; }
+.pdf-dialog-list a { display: block; padding: .55rem .75rem; border: 1px solid var(--line); border-radius: .3rem; text-decoration: none; color: var(--blue); font-weight: 650; }
+.pdf-dialog-list a:hover { background: var(--paper); }
+.pdf-dialog-fechar { min-height: 2.55rem; border: 1px solid var(--blue); border-radius: 999px; padding: .45rem 1.1rem; font-weight: 650; }
 
 @media (max-width: 55rem) {
   .agreement-filters .filter-fields, .record-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -43,6 +43,7 @@
       <details name="menu-ssp" data-menu="1">
         <summary>Transparência</summary>
         <ul class="portal-menu">
+          <li><a href="#conteudo" aria-current="page">Resoluções/ Convênios SSP firmados</a></li>
         </ul>
       </details>
       <a href="https://www.ssp.sp.gov.br/noticias">Notícias</a>
@@ -54,7 +55,6 @@
       <details name="menu-ssp" data-menu="4">
         <summary>Serviços</summary>
         <ul class="portal-menu">
-          <li><a href="#conteudo" aria-current="page">Resoluções</a></li>
         </ul>
       </details>
     </nav>
@@ -62,13 +62,13 @@
 
   <main class="shell" id="conteudo" tabindex="-1">
     <nav class="breadcrumbs" aria-label="Caminho da página">
-      <ol><li><a href="https://www.ssp.sp.gov.br/">SSP</a></li><li>Serviços</li><li aria-current="page">Resoluções</li></ol>
+      <ol><li><a href="https://www.ssp.sp.gov.br/">SSP</a></li><li>Transparência</li><li aria-current="page">Resoluções/ Convênios SSP firmados</li></ol>
     </nav>
 
     <section class="consultation" aria-labelledby="titulo">
       <h1 id="titulo">Resoluções e convênios firmados</h1>
       <div class="consultation-body">
-        <p class="intro">Consulte resoluções publicadas e convênios firmados pela Secretaria da Segurança Pública. <span class="prototype-label">Protótipo · Dados fictícios</span></p>
+        <p class="intro">Consulte resoluções publicadas e convênios firmados pela Secretaria da Segurança Pública.</p>
         <div class="tabs" role="tablist" aria-label="Tipo de documento">
           <button type="button" id="tab-resolucoes" role="tab" aria-selected="true" aria-controls="painel-resolucoes">Resoluções</button>
           <button type="button" id="tab-convenios" role="tab" aria-selected="false" aria-controls="painel-convenios" tabindex="-1">Convênios firmados</button>
@@ -131,6 +131,7 @@
               <li><a href="https://www.ssp.sp.gov.br/assets/download/SSP_Programa%20de%20Integridade.pdf">Programa de Integridade</a></li>
               <li><a href="https://www.ssp.sp.gov.br/transparencia/programas-e-acoes">Programas e Ações</a></li>
               <li><a href="https://www.ssp.sp.gov.br/transparencia/receitas-e-despesas">Receitas e Despesas</a></li>
+              <li><a href="#conteudo" aria-current="page">Resoluções/ Convênios SSP firmados</a></li>
               <li><a href="https://www.ssp.sp.gov.br/transparencia/servidores-publicos">Servidores Públicos</a></li>
           </ul>
         </section>
@@ -170,7 +171,6 @@
               <li><a href="https://www.ssp.sp.gov.br/servicos/programa-vizinhanca-solidaria">Programa Vizinhança Solidária</a></li>
               <li><a href="https://www.ssp.sp.gov.br/servicos/pronta-resposta-emergencia">Pronta Resposta às Emergências</a></li>
               <li><a href="https://www.ssp.sp.gov.br/servicos/seguranca-contra-incendios">Segurança contra incêndios nas Edificações e Áreas de Risco</a></li>
-              <li><a href="#conteudo" aria-current="page">Resoluções</a></li>
           </ul>
         </section>
         <section>
@@ -205,35 +205,77 @@
         <input type="search" name="termo" aria-label="Buscar documentos">
         <button type="submit" aria-label="Buscar"><span class="search-icon" aria-hidden="true"></span></button>
       </div>
+      <p class="search-hint"></p>
       <div class="filters">
         <h2>Filtros de consulta</h2>
         <div class="filter-fields">
         <label class="agreement-field">Filtrar período pela data de
-          <select name="data">
-            <option value="publicacao">Publicação</option>
-            <option value="assinatura">Assinatura</option>
-            <option value="inicio">Início da vigência</option>
-            <option value="encerramento">Encerramento da vigência</option>
-          </select>
+          <input type="text" name="data" value="Publicação" list="lista-data" autocomplete="off">
+          <datalist>
+            <option value="Publicação"></option>
+            <option value="Assinatura"></option>
+            <option value="Início da vigência"></option>
+            <option value="Encerramento da vigência"></option>
+          </datalist>
         </label>
         <label><span class="year-label">Ano de publicação</span>
-          <select name="ano"><option value="">Todos os anos</option></select>
+          <input type="text" name="ano" list="lista-ano" autocomplete="off" placeholder="Todos os anos">
+          <datalist></datalist>
         </label>
         <label><span class="month-label">Mês de publicação</span>
-          <select name="mes"><option value="">Todos os meses</option></select>
+          <input type="text" name="mes" list="lista-mes" autocomplete="off" placeholder="Todos os meses">
+          <datalist></datalist>
         </label>
         <label class="agreement-field">Tipo de ajuste
-          <select name="tipo">
-            <option value="">Todos os tipos</option>
-            <option>Federal</option><option>Estadual</option><option>Municipal</option>
-          </select>
+          <input type="text" name="tipo" list="lista-tipo" autocomplete="off" placeholder="Todos os tipos">
+          <datalist>
+            <option value="ACORDO DE COOPERAÇÃO"></option>
+            <option value="ACORDO DE COOPERAÇÃO TÉCNICA - CESSÃO DE ESTAGIÁRIOS"></option>
+            <option value="ACORDO DE COOPERAÇÃO TÉCNICA - CESSÃO DE FUNCIONÁRIOS"></option>
+            <option value="ACORDO DE COOPERAÇÃO TÉCNICA - GERAL"></option>
+            <option value="ATIVIDADE DELEGADA - PC"></option>
+            <option value="ATIVIDADE DELEGADA PM"></option>
+            <option value="ATIVIDADE DELEGADA PM - AMBIENTAL"></option>
+            <option value="ATIVIDADE DELEGADA PM - SAMU"></option>
+            <option value="BASE COMUNITÁRIA DE SEGURANÇA"></option>
+            <option value="BASE COMUNITÁRIA DE SEGURANÇA DISTRITAL"></option>
+            <option value="CONSTRUÇÃO - REFORMA - AMPLIAÇÃO"></option>
+            <option value="CONVÊNIO GERAL"></option>
+            <option value="CURSO DE ATUALIZAÇÃO DE GCM - ACADEPOL"></option>
+            <option value="DEJEC"></option>
+            <option value="DEJEM"></option>
+            <option value="EMENDA PARLAMENTAR - LOA"></option>
+            <option value="ESTÁGIO OBRIGATÓRIO"></option>
+            <option value="FORNECIMENTO DE COMBUSTÍVEL"></option>
+            <option value="INSTALAÇÃO E MANUTENÇÃO DE UNIDADE POLICIAL"></option>
+            <option value="MANUTENÇÃO DE VIATURAS"></option>
+            <option value="MURALHA PAULISTA"></option>
+            <option value="PÁTIO UNIFICADO"></option>
+            <option value="POSTO DO IIRGD"></option>
+            <option value="PROTOCOLO DE INTENÇÕES"></option>
+            <option value="REFORÇO POLICIAL"></option>
+            <option value="SERVIÇOS DE BOMBEIROS"></option>
+            <option value="TERMO DE COOPERAÇÃO"></option>
+            <option value="TERMO DE DOAÇÃO DE ARMAS"></option>
+            <option value="TRANSFERÊNCIA VOLUNTÁRIA"></option>
+            <option value="TRÂNSITO - COM ESTRUTURA"></option>
+            <option value="TRÂNSITO - SEM ESTRUTURA"></option>
+          </datalist>
         </label>
         <label class="agreement-field">Município
-          <select name="municipio"><option value="">Todos os municípios</option></select>
+          <input type="text" name="municipio" list="lista-municipio" autocomplete="off" placeholder="Todos os municípios">
+          <datalist></datalist>
         </label>
         </div>
         <div class="form-actions">
           <button type="reset" class="secondary">Limpar filtros</button>
+          <label class="page-size-field">Itens por página
+            <select name="tamanho">
+              <option value="10">10</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
         </div>
       </div>
     </form>
@@ -242,6 +284,20 @@
       <p class="result-count" role="status" aria-atomic="true"></p>
     </div>
     <div class="results"></div>
+    <nav class="pagination" aria-label="Paginação dos resultados">
+      <button type="button" class="pagina-primeira" aria-label="Primeira página">&laquo;&laquo;</button>
+      <button type="button" class="pagina-anterior" aria-label="Página anterior">&laquo;</button>
+      <span class="pagination-status"></span>
+      <button type="button" class="pagina-proxima" aria-label="Próxima página">&raquo;</button>
+      <button type="button" class="pagina-ultima" aria-label="Última página">&raquo;&raquo;</button>
+    </nav>
   </template>
+
+  <dialog id="pdf-dialog" class="pdf-dialog" aria-labelledby="pdf-dialog-titulo">
+    <h2 id="pdf-dialog-titulo"></h2>
+    <p class="pdf-dialog-contagem"></p>
+    <ul class="pdf-dialog-list"></ul>
+    <button type="button" class="secondary pdf-dialog-fechar">Fechar</button>
+  </dialog>
 </body>
 </html>
