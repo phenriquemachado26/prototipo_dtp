@@ -110,7 +110,7 @@
 }
 .org-links a:hover span { text-decoration: underline; }
 .org-links img { object-fit: contain; }
-.footer-site { background: #3f51b5; color: #fff; padding: 22px; }
+.footer-site { background: #3f51b5de; color: #fff; padding: 22px; }
 .footer-site > h2 { margin: 0 0 1.8rem; font-size: 1.5rem; font-weight: 700; }
 .footer-columns {
   display: grid;
