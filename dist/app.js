@@ -290,6 +290,13 @@ function montarConsulta(painel, registros, convenio) {
     painel.querySelector(".month-label").textContent = "Mês";
   } else {
     form.querySelectorAll(".agreement-field").forEach(campo => campo.remove());
+    const camposFiltro = form.querySelector(".filter-fields");
+    const grupoPeriodo = camposFiltro.querySelector(".filter-group");
+    if (grupoPeriodo) {
+      const camposGrupo = grupoPeriodo.querySelector(".filter-group-fields");
+      camposFiltro.classList.add("filter-fields-flat");
+      grupoPeriodo.replaceWith(...camposGrupo.children);
+    }
   }
 
   function ligarLista(nome) {
