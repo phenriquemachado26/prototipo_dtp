@@ -275,7 +275,7 @@ function montarConsulta(painel, registros, convenio) {
   painel.append(document.querySelector("#consulta-modelo").content.cloneNode(true));
   const form = painel.querySelector("form");
   const campos = form.elements;
-  campos.termo.placeholder = convenio ? "Buscar convênios..." : "Buscar resoluções...";
+  campos.termo.placeholder = convenio ? "Buscar convênios..." : "Busca de resoluções e resoluções conjuntas...";
   campos.termo.setAttribute("aria-label", convenio
     ? "Buscar convênios por número, objeto ou município"
     : "Buscar resoluções por número, assunto ou palavra-chave");
