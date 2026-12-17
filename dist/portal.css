@@ -167,7 +167,7 @@
   --focus: #ffdf50;
   color-scheme: dark;
 }
-.high-contrast :is(body, .gov-bar, .portal-nav, .portal-menu, .org-links, .footer-site, .search-bar, .search-bar input, .search-bar button, .secondary, .pdf-link, .record:nth-child(even), .filter-fields input) {
+.high-contrast :is(body, .gov-bar, .portal-nav, .portal-menu, .org-links, .footer-site, .search-bar, .search-bar input, .search-bar button, .secondary, .pdf-link, .record:nth-child(even), .filter-group-fields input) {
   background: #111;
   color: #fff;
 }
