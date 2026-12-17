@@ -76,7 +76,7 @@
   box-shadow: 0 .25rem 1rem #18263a25;
 }
 .portal-menu a { display: block; padding: .4rem .85rem; color: #111; font-size: .875rem; text-decoration: none; }
-.portal-menu a:hover, .portal-menu a:focus-visible { background: #e8eaf6; }
+.portal-menu a:hover, .portal-menu a:focus-visible { background: #e8eef7; }
 .portal-menu [aria-current] { font-weight: 700; }
 
 .breadcrumbs { font-size: 1rem; }
@@ -110,7 +110,7 @@
 }
 .org-links a:hover span { text-decoration: underline; }
 .org-links img { object-fit: contain; }
-.footer-site { background: #3f51b5de; color: #fff; padding: 22px; }
+.footer-site { background: #1c519c; color: #fff; padding: 22px; }
 .footer-site > h2 { margin: 0 0 1.8rem; font-size: 1.5rem; font-weight: 700; }
 .footer-columns {
   display: grid;
