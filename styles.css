@@ -81,11 +81,13 @@ form { margin: 0; }
 .search-hint { margin: -.55rem 0 1rem; color: var(--muted); font-size: .8125rem; }
 .filters { padding: 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: .3rem; }
 h2 { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
-.filter-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .8rem; row-gap: .75rem; margin-block: .75rem; align-items: end; }
-.agreement-filters .filter-fields { grid-template-columns: minmax(14.25rem, 1.35fr) repeat(4, minmax(0, 1fr)); }
-.filter-fields label { min-width: 0; font-size: .875rem; font-weight: 650; }
-.filter-fields input { display: block; width: 100%; min-height: 2.65rem; margin-top: .28rem; padding: .45rem .65rem; border: 1px solid #aab5c3; border-radius: .25rem; color: var(--ink); background-color: #fff; font-weight: 400; font-size: 1rem; }
-.filter-fields input::placeholder { color: #70798a; }
+.filter-fields { display: flex; flex-direction: column; gap: 1rem; margin-block: .75rem; }
+.filter-group { margin: 0; padding: 0; border: 0; }
+.filter-group legend { padding: 0 0 .5rem; font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+.filter-group-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); column-gap: .8rem; row-gap: .75rem; align-items: end; }
+.filter-group-fields label { min-width: 0; font-size: .875rem; font-weight: 650; }
+.filter-group-fields input { display: block; width: 100%; min-height: 2.65rem; margin-top: .28rem; padding: .45rem .65rem; border: 1px solid #aab5c3; border-radius: .25rem; color: var(--ink); background-color: #fff; font-weight: 400; font-size: 1rem; }
+.filter-group-fields input::placeholder { color: #70798a; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
 .form-actions button, .pdf-link { min-height: 2.55rem; border: 1px solid var(--blue); border-radius: 999px; padding: .45rem 1.1rem; font-weight: 650; }
 .secondary, .pdf-link { background: #fff; color: var(--blue); }
@@ -130,14 +132,12 @@ dialog.pdf-dialog h2 { margin: 0 0 .35rem; font-size: 1.0625rem; }
 .pdf-dialog-fechar { min-height: 2.55rem; border: 1px solid var(--blue); border-radius: 999px; padding: .45rem 1.1rem; font-weight: 650; }
 
 @media (max-width: 55rem) {
-  .agreement-filters .filter-fields, .record-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .agreement-filters .filter-fields > label:first-child { grid-column: 1 / -1; }
+  .record-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 34rem) {
   .shell { width: calc(100% - 1.5rem); }
   .consultation-body { padding: .9rem; }
   .tabs button { padding-inline: .6rem; }
-  .filter-fields .agreement-field { grid-column: 1 / -1; }
   .record { grid-template-columns: minmax(0, 1fr); }
   .pdf-link { justify-self: start; }
   .record:has(.record-details) .pdf-link { grid-row: 3; }

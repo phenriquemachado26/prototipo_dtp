@@ -209,63 +209,77 @@
       <div class="filters">
         <h2>Filtros de consulta</h2>
         <div class="filter-fields">
-        <label class="agreement-field">Filtrar período pela data de
-          <input type="text" name="data" value="Publicação" list="lista-data" autocomplete="off">
-          <datalist>
-            <option value="Publicação"></option>
-            <option value="Assinatura"></option>
-            <option value="Início da vigência"></option>
-            <option value="Encerramento da vigência"></option>
-          </datalist>
-        </label>
-        <label><span class="year-label">Ano de publicação</span>
-          <input type="text" name="ano" list="lista-ano" autocomplete="off" placeholder="Todos os anos">
-          <datalist></datalist>
-        </label>
-        <label><span class="month-label">Mês de publicação</span>
-          <input type="text" name="mes" list="lista-mes" autocomplete="off" placeholder="Todos os meses">
-          <datalist></datalist>
-        </label>
-        <label class="agreement-field">Tipo de ajuste
-          <input type="text" name="tipo" list="lista-tipo" autocomplete="off" placeholder="Todos os tipos">
-          <datalist>
-            <option value="ACORDO DE COOPERAÇÃO"></option>
-            <option value="ACORDO DE COOPERAÇÃO TÉCNICA - CESSÃO DE ESTAGIÁRIOS"></option>
-            <option value="ACORDO DE COOPERAÇÃO TÉCNICA - CESSÃO DE FUNCIONÁRIOS"></option>
-            <option value="ACORDO DE COOPERAÇÃO TÉCNICA - GERAL"></option>
-            <option value="ATIVIDADE DELEGADA - PC"></option>
-            <option value="ATIVIDADE DELEGADA PM"></option>
-            <option value="ATIVIDADE DELEGADA PM - AMBIENTAL"></option>
-            <option value="ATIVIDADE DELEGADA PM - SAMU"></option>
-            <option value="BASE COMUNITÁRIA DE SEGURANÇA"></option>
-            <option value="BASE COMUNITÁRIA DE SEGURANÇA DISTRITAL"></option>
-            <option value="CONSTRUÇÃO - REFORMA - AMPLIAÇÃO"></option>
-            <option value="CONVÊNIO GERAL"></option>
-            <option value="CURSO DE ATUALIZAÇÃO DE GCM - ACADEPOL"></option>
-            <option value="DEJEC"></option>
-            <option value="DEJEM"></option>
-            <option value="EMENDA PARLAMENTAR - LOA"></option>
-            <option value="ESTÁGIO OBRIGATÓRIO"></option>
-            <option value="FORNECIMENTO DE COMBUSTÍVEL"></option>
-            <option value="INSTALAÇÃO E MANUTENÇÃO DE UNIDADE POLICIAL"></option>
-            <option value="MANUTENÇÃO DE VIATURAS"></option>
-            <option value="MURALHA PAULISTA"></option>
-            <option value="PÁTIO UNIFICADO"></option>
-            <option value="POSTO DO IIRGD"></option>
-            <option value="PROTOCOLO DE INTENÇÕES"></option>
-            <option value="REFORÇO POLICIAL"></option>
-            <option value="SERVIÇOS DE BOMBEIROS"></option>
-            <option value="TERMO DE COOPERAÇÃO"></option>
-            <option value="TERMO DE DOAÇÃO DE ARMAS"></option>
-            <option value="TRANSFERÊNCIA VOLUNTÁRIA"></option>
-            <option value="TRÂNSITO - COM ESTRUTURA"></option>
-            <option value="TRÂNSITO - SEM ESTRUTURA"></option>
-          </datalist>
-        </label>
-        <label class="agreement-field">Município
-          <input type="text" name="municipio" list="lista-municipio" autocomplete="off" placeholder="Todos os municípios">
-          <datalist></datalist>
-        </label>
+        <fieldset class="filter-group">
+          <legend>Período</legend>
+          <div class="filter-group-fields">
+            <label class="agreement-field">Filtrar período pela data de
+              <input type="text" name="data" value="Publicação" list="lista-data" autocomplete="off">
+              <datalist>
+                <option value="Publicação"></option>
+                <option value="Assinatura"></option>
+                <option value="Início da vigência"></option>
+                <option value="Encerramento da vigência"></option>
+              </datalist>
+            </label>
+            <label><span class="year-label">Ano de publicação</span>
+              <input type="text" name="ano" list="lista-ano" autocomplete="off" placeholder="Todos os anos">
+              <datalist></datalist>
+            </label>
+            <label><span class="month-label">Mês de publicação</span>
+              <input type="text" name="mes" list="lista-mes" autocomplete="off" placeholder="Todos os meses">
+              <datalist></datalist>
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="filter-group agreement-field">
+          <legend>Classificação do convênio</legend>
+          <div class="filter-group-fields">
+            <label>Tipo de ajuste
+              <input type="text" name="tipo" list="lista-tipo" autocomplete="off" placeholder="Todos os tipos">
+              <datalist>
+                <option value="ACORDO DE COOPERAÇÃO"></option>
+                <option value="ACORDO DE COOPERAÇÃO TÉCNICA - CESSÃO DE ESTAGIÁRIOS"></option>
+                <option value="ACORDO DE COOPERAÇÃO TÉCNICA - CESSÃO DE FUNCIONÁRIOS"></option>
+                <option value="ACORDO DE COOPERAÇÃO TÉCNICA - GERAL"></option>
+                <option value="ATIVIDADE DELEGADA - PC"></option>
+                <option value="ATIVIDADE DELEGADA PM"></option>
+                <option value="ATIVIDADE DELEGADA PM - AMBIENTAL"></option>
+                <option value="ATIVIDADE DELEGADA PM - SAMU"></option>
+                <option value="BASE COMUNITÁRIA DE SEGURANÇA"></option>
+                <option value="BASE COMUNITÁRIA DE SEGURANÇA DISTRITAL"></option>
+                <option value="CONSTRUÇÃO - REFORMA - AMPLIAÇÃO"></option>
+                <option value="CONVÊNIO GERAL"></option>
+                <option value="CURSO DE ATUALIZAÇÃO DE GCM - ACADEPOL"></option>
+                <option value="DEJEC"></option>
+                <option value="DEJEM"></option>
+                <option value="EMENDA PARLAMENTAR - LOA"></option>
+                <option value="ESTÁGIO OBRIGATÓRIO"></option>
+                <option value="FORNECIMENTO DE COMBUSTÍVEL"></option>
+                <option value="INSTALAÇÃO E MANUTENÇÃO DE UNIDADE POLICIAL"></option>
+                <option value="MANUTENÇÃO DE VIATURAS"></option>
+                <option value="MURALHA PAULISTA"></option>
+                <option value="PÁTIO UNIFICADO"></option>
+                <option value="POSTO DO IIRGD"></option>
+                <option value="PROTOCOLO DE INTENÇÕES"></option>
+                <option value="REFORÇO POLICIAL"></option>
+                <option value="SERVIÇOS DE BOMBEIROS"></option>
+                <option value="TERMO DE COOPERAÇÃO"></option>
+                <option value="TERMO DE DOAÇÃO DE ARMAS"></option>
+                <option value="TRANSFERÊNCIA VOLUNTÁRIA"></option>
+                <option value="TRÂNSITO - COM ESTRUTURA"></option>
+                <option value="TRÂNSITO - SEM ESTRUTURA"></option>
+              </datalist>
+            </label>
+            <label>Interessado
+              <input type="text" name="interessado" list="lista-interessado" autocomplete="off" placeholder="Todos os interessados">
+              <datalist></datalist>
+            </label>
+            <label>Município
+              <input type="text" name="municipio" list="lista-municipio" autocomplete="off" placeholder="Todos os municípios">
+              <datalist></datalist>
+            </label>
+          </div>
+        </fieldset>
         </div>
         <div class="form-actions">
           <button type="reset" class="secondary">Limpar filtros</button>

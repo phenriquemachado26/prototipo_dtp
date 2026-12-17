@@ -263,6 +263,7 @@ function filtrar(registros, filtros) {
       && (!filtros.ano || filtros.ano === ano)
       && (!filtros.mes || filtros.mes === mes)
       && (!filtros.tipo || filtros.tipo === registro.tipo)
+      && (!filtros.interessado || filtros.interessado === registro.interessado)
       && (!filtros.municipio || filtros.municipio === registro.municipio);
   }).sort((a, b) => b[filtros.data].localeCompare(a[filtros.data]));
 }
@@ -302,6 +303,7 @@ function montarConsulta(painel, registros, convenio) {
   const listaAno = ligarLista("ano");
   const listaMes = ligarLista("mes");
   const listaTipo = ligarLista("tipo");
+  const listaInteressado = ligarLista("interessado");
   const listaMunicipio = ligarLista("municipio");
   ligarLista("data");
 
@@ -309,6 +311,10 @@ function montarConsulta(painel, registros, convenio) {
     const municipios = [...new Set(registros.map(registro => registro.municipio))];
     municipios.sort((a, b) => a.localeCompare(b, "pt-BR"));
     municipios.forEach(nome => listaMunicipio.append(new Option(nome)));
+
+    const interessados = [...new Set(registros.map(registro => registro.interessado))];
+    interessados.sort((a, b) => a.localeCompare(b, "pt-BR"));
+    interessados.forEach(nome => listaInteressado.append(new Option(nome)));
   }
 
   meses.forEach(nome => listaMes.append(new Option(nome)));
@@ -354,6 +360,7 @@ function montarConsulta(painel, registros, convenio) {
       ano: resolverValor(valoresDeLista(listaAno), bruto.ano),
       mes: resolverRotulo(rotulosMes, bruto.mes) ?? "",
       tipo: resolverValor(valoresDeLista(listaTipo), bruto.tipo),
+      interessado: resolverValor(valoresDeLista(listaInteressado), bruto.interessado),
       municipio: resolverValor(valoresDeLista(listaMunicipio), bruto.municipio),
     };
     encontrados = filtrar(registros, filtros);
