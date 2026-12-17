@@ -251,7 +251,10 @@ function filtrar(registros, filtros) {
   const termos = normalizar(filtros.termo).trim().split(/\s+/).filter(Boolean);
   return registros.filter(registro => {
     const [ano, mes] = registro[filtros.data].split("-");
-    const texto = normalizar([registro.numero, registro.assunto, registro.descricao, registro.objeto, registro.municipio, registro.conjunta].join(" "));
+    const partesTexto = Object.values(registro).filter(valor => typeof valor === "string");
+    if (registro.assunto !== undefined) partesTexto.push(tituloResolucao(registro));
+    if (registro.pdfs) partesTexto.push(...registro.pdfs.map(anexo => anexo.nome));
+    const texto = normalizar(partesTexto.join(" "));
     const [numero, anoRegistro] = registro.numero.split("/");
     return termos.every(termo => {
       if (/^\d+\/\d{4}$/.test(termo)) {
